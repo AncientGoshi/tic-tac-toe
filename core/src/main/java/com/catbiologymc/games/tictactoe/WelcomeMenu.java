@@ -1,36 +1,63 @@
+
 package com.catbiologymc.games.tictactoe;
 
-import com.badlogic.gdx.graphics.Camera;
-import com.badlogic.gdx.graphics.g2d.Batch;
-import com.badlogic.gdx.graphics.g2d.BitmapFont;
-import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
-import com.badlogic.gdx.math.Vector2;
-import com.badlogic.gdx.utils.ScreenUtils;
-import com.badlogic.gdx.utils.viewport.Viewport;
-import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.scenes.scene2d.ui.Skin;
+import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
+import com.badlogic.gdx.scenes.scene2d.ui.Label;
+import com.badlogic.gdx.scenes.scene2d.InputEvent;
+import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 
 public class WelcomeMenu {
-    private Vector2 getScreenBoundaries(Viewport viewport){
-        return new Vector2(viewport.getWorldWidth(), viewport.getWorldHeight());
+
+    private Stage stage;
+    private Skin skin;
+
+    public WelcomeMenu(Stage stage, Skin skin) {
+
+        this.stage = stage;
+        this.skin = skin;
+
+        createMenu();
     }
-    public void draw(BitmapFont font, Batch batch, Viewport viewport, ShapeRenderer shapeRenderer, Camera camera){
-        Vector2 screenBoundaries = getScreenBoundaries(viewport);
-        Vector2 centre = new Vector2(
-            viewport.getWorldWidth() / 2f,
-            viewport.getWorldHeight() / 2f
-        );
 
-        ScreenUtils.clear(Color.BLACK);
+    private void createMenu() {
 
-        // Update camera
-        camera.update();
-        // Set camera
-        batch.setProjectionMatrix(camera.combined);
+        Table table = new Table();
+        table.setFillParent(true);
 
+        // Title
+        Label title = new Label("Welcome to TicTacToe!", skin);
 
-        batch.begin();
-        font.draw(batch, "Welcome to TicTacToe!", centre.x - 100, centre.y + 200);
-        batch.end();
+        // Buttons
+        TextButton singleplayer = new TextButton("Singleplayer", skin);
+        TextButton multiplayer = new TextButton("Multiplayer", skin);
 
+        // Button actions
+        singleplayer.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                System.out.println("Singleplayer selected!");
+            }
+        });
+
+        multiplayer.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                System.out.println("Multiplayer selected!");
+            }
+        });
+
+        // Layout
+        table.add(title).padBottom(40);
+        table.row();
+
+        table.add(singleplayer).width(220).height(60).padBottom(15);
+        table.row();
+
+        table.add(multiplayer).width(220).height(60);
+
+        stage.addActor(table);
     }
 }

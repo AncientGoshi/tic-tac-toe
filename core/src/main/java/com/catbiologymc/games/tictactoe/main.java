@@ -5,6 +5,7 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.*;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
@@ -22,21 +23,35 @@ public class main extends ApplicationAdapter {
 
     @Override
     public void create() {
-        // 1. Initialize
         shapeRenderer = new ShapeRenderer();
-        font = new BitmapFont();
+
+        FreeTypeFontGenerator generator = new FreeTypeFontGenerator(
+            Gdx.files.internal("fonts/nerdfont.ttf")
+        );
+        FreeTypeFontGenerator.FreeTypeFontParameter param = new FreeTypeFontGenerator.FreeTypeFontParameter();
+        param.size = 24;
+        font = generator.generateFont(param);
+        generator.dispose();
+
         batch = new SpriteBatch();
         camera = new OrthographicCamera();
         viewport = new FitViewport(800, 480, camera);
-
     }
     int xCoordNeed = 0;
 
+    public void show() {
+        camera.position.set(400, 240, 0);
+        camera.update();
+    }
+    @Override
+    public void resize(int width, int height) {
+        viewport.update(width, height, true);
+    }
 
     public void render() {
         int currentFps = Gdx.graphics.getFramesPerSecond();
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
-        welcomeMenu.draw(font, batch, viewport, shapeRenderer);
+        welcomeMenu.draw(font, batch, viewport, shapeRenderer, camera);
 
 
         batch.begin();

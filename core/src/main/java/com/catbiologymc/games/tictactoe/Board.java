@@ -5,6 +5,8 @@ import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
+import org.w3c.dom.Text;
+
 import java.util.Random;
 
 public class Board extends Table {
@@ -12,6 +14,71 @@ public class Board extends Table {
     private final TextButton[][] cells = new TextButton[3][3];
     private boolean xTurn = true;
     private int numberOfButtonsClicked = 0;
+
+    String checkWins(TextButton[][] cells) {
+        String won = "Draw";
+        // Checks if person wins
+        // Horizontal
+
+        if (cells[0][0].getText().toString() == "X" && cells[1][0].getText().toString() == "X" && cells[2][0].getText().toString() == "X") {
+            won = "Person";
+        }
+        if (cells[0][1].getText().toString() == "X" && cells[1][1].getText().toString() == "X" && cells[2][1].getText().toString() == "X") {
+            won = "Person";
+        }
+        if (cells[0][2].getText().toString() == "X" && cells[1][2].getText().toString() == "X" && cells[2][2].getText().toString() == "X") {
+            won = "Person";
+        }
+        // Vertical
+        if (cells[0][0].getText().toString() == "X" && cells[0][1].getText().toString() == "X" && cells[0][2].getText().toString() == "X") {
+            won = "Person";
+        }
+        if (cells[0][0].getText().toString() == "X" && cells[1][1].getText().toString() == "X" && cells[0][2].getText().toString() == "X") {
+            won = "Person";
+        }
+        if (cells[0][0].getText().toString() == "X" && cells[2][1].getText().toString() == "X" && cells[0][2].getText().toString() == "X") {
+            won = "Person";
+        }
+        // Diagonals
+        if (cells[0][0].getText().toString() == "X" && cells[1][1].getText().toString() == "X" && cells[2][2].getText().toString() == "X") {
+            won = "Person";
+        }
+        if (cells[2][0].getText().toString() == "X" && cells[1][1].getText().toString() == "X" && cells[0][2].getText().toString() == "X") {
+            won = "Person";
+        }
+
+
+        // Checks if bot wins
+
+        // Horizontal
+        if (cells[0][0].getText().toString() == "0" && cells[1][0].getText().toString() == "0" && cells[2][0].getText().toString() == "0") {
+            won = "Bot";
+        }
+        if (cells[0][1].getText().toString() == "0" && cells[1][1].getText().toString() == "0" && cells[2][1].getText().toString() == "0") {
+            won = "Bot";
+        }
+        if (cells[0][2].getText().toString() == "0" && cells[1][2].getText().toString() == "0" && cells[2][2].getText().toString() == "0") {
+            won = "Bot";
+        }
+        // Vertical
+        if (cells[0][0].getText().toString() == "0" && cells[0][1].getText().toString() == "0" && cells[0][2].getText().toString() == "0") {
+            won = "Bot";
+        }
+        if (cells[0][0].getText().toString() == "0" && cells[1][1].getText().toString() == "0" && cells[0][2].getText().toString() == "0") {
+            won = "Bot";
+        }
+        if (cells[0][0].getText().toString() == "0" && cells[2][1].getText().toString() == "0" && cells[0][2].getText().toString() == "0") {
+            won = "Bot";
+        }
+        // Diagonals
+        if (cells[0][0].getText().toString() == "0" && cells[1][1].getText().toString() == "0" && cells[2][2].getText().toString() == "0") {
+            won = "Bot";
+        }
+        if (cells[2][0].getText().toString() == "0" && cells[1][1].getText().toString() == "0" && cells[0][2].getText().toString() == "0") {
+            won = "Bot";
+        }
+        return won;
+    }
 
     public Board(Skin skin) {
         super(skin);
@@ -56,6 +123,7 @@ public class Board extends Table {
                                     succeed = false;
                                 }
                             }
+
                             xTurn = !xTurn;
                         }
                     }

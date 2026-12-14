@@ -40,10 +40,8 @@ public class Board extends Table {
                         xTurn = !xTurn;
 
                         if (!xTurn) {
-                            boolean succeed = false;
-                            if (numberOfButtonsClicked == 9){
-                                return;
-                            }
+                            boolean succeed = numberOfButtonsClicked == 9;
+
                             while (!succeed) {
                                 Random random = new Random();
                                 int randomNumber = random.nextInt(9);

@@ -9,13 +9,16 @@ import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 
+import com.catbiologymc.games.tictactoe.Board;
+
 public class WelcomeMenu {
 
-    private Stage stage;
-    private Skin skin;
+    private final Stage stage;
+    private final Skin skin;
+
+    private Table menu;
 
     public WelcomeMenu(Stage stage, Skin skin) {
-
         this.stage = stage;
         this.skin = skin;
 
@@ -24,8 +27,8 @@ public class WelcomeMenu {
 
     private void createMenu() {
 
-        Table table = new Table();
-        table.setFillParent(true);
+        menu = new Table();
+        menu.setFillParent(true);
 
         // Title
         Label title = new Label("Welcome to TicTacToe!", skin);
@@ -34,14 +37,15 @@ public class WelcomeMenu {
         TextButton singleplayer = new TextButton("Singleplayer", skin);
         TextButton multiplayer = new TextButton("Multiplayer", skin);
 
-        // Button actions
+        // Singleplayer
         singleplayer.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
-                System.out.println("Singleplayer selected!");
+                showSingleplayer();
             }
         });
 
+        // Multiplayer
         multiplayer.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
@@ -50,14 +54,39 @@ public class WelcomeMenu {
         });
 
         // Layout
-        table.add(title).padBottom(40);
-        table.row();
+        menu.add(title).padBottom(40);
+        menu.row();
 
-        table.add(singleplayer).width(220).height(60).padBottom(15);
-        table.row();
+        menu.add(singleplayer)
+            .width(220)
+            .height(60)
+            .padBottom(15);
 
-        table.add(multiplayer).width(220).height(60);
+        menu.row();
 
-        stage.addActor(table);
+        menu.add(multiplayer)
+            .width(220)
+            .height(60);
+
+        stage.addActor(menu);
+    }
+
+    private void showSingleplayer() {
+
+        // Remove welcome menu
+        menu.remove();
+
+        // Create game board
+        Board board = new Board(skin);
+
+        // Position board
+        board.setSize(354, 354);
+        board.setPosition(
+            (800 - 354) / 2f,
+            (480 - 354) / 2f
+        );
+
+        // Display board
+        stage.addActor(board);
     }
 }

@@ -1,0 +1,13 @@
+{
+  "runs": [
+    {
+      "date": "2026-12-28T12:05:43.646413+00:00",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "files": 21,
+      "token_usage_note": "Host-session semantic extraction usage unavailable; no separately metered extraction calls"
+    }
+  ],
+  "total_input_tokens": 0,
+  "total_output_tokens": 0
+}

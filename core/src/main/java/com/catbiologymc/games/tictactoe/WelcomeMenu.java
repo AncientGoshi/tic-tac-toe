@@ -9,7 +9,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 
-import com.catbiologymc.games.tictactoe.Board;
+import com.badlogic.gdx.utils.Align;
 
 public class WelcomeMenu {
 
@@ -22,10 +22,10 @@ public class WelcomeMenu {
         this.stage = stage;
         this.skin = skin;
 
-        createMenu();
+        createMenu(null);
     }
 
-    private void createMenu() {
+    private void createMenu(String message) {
 
         menu = new Table();
         menu.setFillParent(true);
@@ -34,8 +34,7 @@ public class WelcomeMenu {
         Label title = new Label("Welcome to TicTacToe!", skin);
 
         // Buttons
-        TextButton singleplayer = new TextButton("Singleplayer", skin);
-        TextButton multiplayer = new TextButton("Multiplayer", skin);
+        TextButton singleplayer = new TextButton("Play", skin);
 
         // Singleplayer
         singleplayer.addListener(new ClickListener() {
@@ -45,17 +44,19 @@ public class WelcomeMenu {
             }
         });
 
-        // Multiplayer
-        multiplayer.addListener(new ClickListener() {
-            @Override
-            public void clicked(InputEvent event, float x, float y) {
-                System.out.println("Multiplayer selected!");
-            }
-        });
 
         // Layout
         menu.add(title).padBottom(40);
         menu.row();
+
+        if (message != null) {
+            Label.LabelStyle resultStyle = new Label.LabelStyle(skin.get(Label.LabelStyle.class));
+            resultStyle.background = skin.get(TextButton.TextButtonStyle.class).up;
+            Label result = new Label(message, resultStyle);
+            result.setAlignment(Align.center);
+            menu.add(result).size(220, 44).padBottom(15);
+            menu.row();
+        }
 
         menu.add(singleplayer)
             .width(220)
@@ -64,9 +65,6 @@ public class WelcomeMenu {
 
         menu.row();
 
-        menu.add(multiplayer)
-            .width(220)
-            .height(60);
 
         stage.addActor(menu);
     }
@@ -76,17 +74,13 @@ public class WelcomeMenu {
         // Remove welcome menu
         menu.remove();
 
-        // Create game board
-        Board board = new Board(skin);
-
-        // Position board
-        board.setSize(354, 354);
-        board.setPosition(
-            (800 - 354) / 2f,
-            (480 - 354) / 2f
-        );
-
-        // Display board
-        stage.addActor(board);
+        Table game = new Table();
+        game.setFillParent(true);
+        Board board = new Board(skin, message -> {
+            game.remove();
+            createMenu(message);
+        });
+        game.add(board).size(354);
+        stage.addActor(game);
     }
 }

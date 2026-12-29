@@ -1,0 +1,14 @@
+{
+  "0": "Board and Menu Flow",
+  "1": "UI Drawing and Widgets",
+  "2": "Build and Packaging",
+  "3": "Native Startup Dependencies",
+  "4": "Application Lifecycle and Skin",
+  "5": "Desktop Launcher and Icons",
+  "6": "JVM Startup Checks",
+  "7": "Gradle Wrapper Script",
+  "8": "White Image Asset",
+  "9": "Root Build Script",
+  "10": "Native Image Build",
+  "11": "Gradle Project Settings"
+}
